@@ -24,3 +24,15 @@ This document outlines the design strategy using:
 
 ## 🧠 DDD: Domain-Driven Design
 VitaSwift’s architecture is centered around the domain of Resume Presentation & AI Interaction. It separates functionality into bounded contexts for clear responsibility, scalability, and testability.
+
+📦 Subdomains & Bounded Contexts
+
+| Subdomain       | Type         | Aggregates               | Entities                                                   | Value Objects                                        | Use Cases                                             | Services                                                      | Repositories                                               | SwiftPM Module       |
+|-----------------|--------------|--------------------------|------------------------------------------------------------|------------------------------------------------------|------------------------------------------------------|---------------------------------------------------------------|-------------------------------------------------------------|----------------------|
+| `Resume`        | Core Domain  | `ResumeAggregate`        | `ResumeSection`, `ExperienceItem`, `EducationItem`         | `JobTitle`, `DateRange`, `Institution`, `SkillTag`   | `DisplayResume`, `UpdateResumeSection`              | `ResumeFormatterService`                                     | `ResumeRepository`                                        | `HomeFeature`        |
+| `AIPrompt`      | Core Domain  | `PromptSessionAggregate` | `Prompt`, `AIResponse`                                     | `PromptID`, `PromptText`, `Timestamp`, `ModelType`   | `SubmitPrompt`, `LoadPromptHistory`                 | `PromptSubmissionService`, `PromptHistoryService`            | `PromptHistoryRepository`, `AIClientRepository`            | `PromptFeature`      |
+| `UserProfile`   | Supporting   | `UserProfile` *(planned)*| `UserSettings`, `PersonalInfo` *(future)*                  | `PreferredStyle`, `UserID` *(future)*                | `InitializeUserProfile` *(planned)*                 | `UserProfileService` *(planned)*                              | `UserProfileRepository` *(future)*                         | `OnboardingFeature`  |
+| `Shared/Core`   | Generic      | —                        | —                                  
+
+
+
