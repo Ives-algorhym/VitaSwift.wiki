@@ -10,10 +10,10 @@ VitaSwift’s **HomeFeature** is a **Core Domain** responsible for rendering and
 
 ## 🧭 Subdomain Overview
 
-- **Subdomain**: HomeFeature
+- **Subdomain**: Home
 - **Type**: Core Domain
 - **Purpose**: Present the resume as a structured, modular interface
-- **SwiftPM Module**: `HomeFeature`
+- **SwiftPM Module**: `Home`
 
 ---
 
