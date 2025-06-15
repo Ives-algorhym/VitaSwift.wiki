@@ -4,8 +4,6 @@
 
 🧭 Subdomain Type
 
-	# 🏠 HomeFeature – Domain-Driven Design (DDD)
-
 VitaSwift’s **HomeFeature** is a **Core Domain** responsible for rendering and managing resume content. This module follows DDD principles to define business boundaries and implementation roles clearly.
 
 ---
