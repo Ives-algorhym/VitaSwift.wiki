@@ -91,3 +91,55 @@ VitaSwift’s **HomeFeature** is a **Core Domain** responsible for rendering and
 This DDD layer powers the ViewModel layer in the MVVM architecture and connects to the `Coordinator` for navigation flow. The design supports future extensibility (editable resumes, dynamic sections) and aligns with enterprise architecture patterns.
 
 
+# BDD
+
+Feature: Load Resume
+  As a user
+  I want to load my resume from storage
+  So that I can view and manage my career information
+
+  Scenario: Successful load from a remote source
+    Given a valid user account exists
+    When the user opens the app
+    Then the app loads the resume from the remote repository
+    And displays the resume sections in the configured order
+
+---
+
+Feature: Display Resume Section
+  As a user
+  I want to see each section of my resume clearly
+  So that I can quickly review my experience, education, and skills
+
+  Scenario: Rendering Experience section
+    Given the resume contains an Experience section
+    When the resume is loaded
+    Then the UI displays the Experience section with job titles, companies, and date ranges
+
+---
+
+Feature: Update Resume Section
+  As a user
+  I want to edit a specific section of my resume
+  So that I can keep my information current
+
+  Scenario: Editing the Skills section
+    Given the user navigates to the Skills section
+    When the user adds or removes a skill
+    Then the change is validated and persisted in the repository
+    And the view model updates to reflect the changes
+
+---
+
+Feature: Sort Resume Sections
+  As a user
+  I want to reorder resume sections
+  So that my resume highlights what matters most
+
+  Scenario: Moving Education above Experience
+    Given the resume has multiple sections
+    When the user drags the Education section above Experience
+    Then the SectionSortingService updates the order
+    And the UI reflects the new order immediately
+
+
